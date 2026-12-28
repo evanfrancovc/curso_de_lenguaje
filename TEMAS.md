@@ -47,6 +47,10 @@ Revisado el 28 de diciembre de 2026. **Bolivia es la base.** Lo que viene del pl
 
 **No está:** épocas de la literatura boliviana con detalle, lecturas de autores (necesitan permiso) y caligrafía con mandalas o cenefas (la letra se practica en el curso de Caligrafía).
 
+## Lecciones
+
+Hay 32: una por tema y curso. Los textos son propios. Los enlaces para saber más están en `lecciones.js`; se abrieron uno por uno el 28 de diciembre de 2026. Son de la RAE, la Junta de Andalucía, el Gobierno de Canarias, la UNAM, INCIBE, la Biblioteca Virtual Miguel de Cervantes y Wikipedia. Las páginas pueden cambiar: conviene revisarlos cada año.
+
 ## 🌎 Agregado del plan de Argentina
 
 - **Primaria:** prefijos y sufijos con origen griego, palabras generales y específicas, adverbios en -mente, oración unimembre, pluscuamperfecto, significado por el contexto y versiones de cuentos.
