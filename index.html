@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curso de Lenguaje</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f3f1ff;color:#221d3f;margin:0;padding:16px}
+.panel{max-width:640px;margin:0 auto}
+label{display:block;font-weight:600;margin:12px 0 4px}
+select,input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #dad5f5;background:#fff;color:inherit;width:100%;box-sizing:border-box}
+button{background:#5b45e0;color:#fff;border-color:#5b45e0;font-weight:700;margin-top:12px;cursor:pointer}
+button.sec{background:#fff;color:#5b45e0}
+button.op{background:#fff;color:inherit;border-color:#dad5f5;font-weight:400;text-align:left}
+button:disabled{cursor:default}
+button.bien{border-color:#2e9e5b;background:#eafaf0}button.mal{border-color:#d9534f;background:#fdeeee}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #221d3f;outline-offset:2px}
+a{color:#5b45e0}
+h2{margin:24px 0 0}
+.card{background:#fff;border:2px solid #dad5f5;border-radius:14px;padding:16px;margin-top:12px}
+.ok{border-color:#2e9e5b;background:#eafaf0}.bad{border-color:#d9534f;background:#fdeeee}
+.preg{font-size:26px;font-weight:700;margin:0;overflow-wrap:anywhere}
+.preg.frase{font-size:20px}
+.palabra{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font-size:28px;font-weight:700}
+.palabra button{width:auto;min-width:36px;margin:2px;padding:8px 4px;color:#5b45e0;background:#f3f1ff;border-color:#b9aef0}
+.palabra button.bien{background:#eafaf0;border-color:#2e9e5b}.palabra button.mal{background:#fdeeee;border-color:#d9534f}
+.tip{color:#6a6590;font-size:14px}
+.lectura{line-height:1.6}
+summary{cursor:pointer;font-weight:700}
+.hoja{background:#fff;margin:16px auto;box-sizing:border-box;padding:14mm;box-shadow:0 2px 12px #0002;width:var(--w);min-height:var(--h);color:#000;font-size:13px}
+.cab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5mm}
+.hoja h2{font-size:16px;margin:0 0 4mm}
+.hoja p{margin:0 0 3mm}
+.lista{margin:0;padding:0;list-style:none}
+.dos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,20mm);grid-auto-flow:column;column-gap:8mm}
+.preguntas li{margin-bottom:4mm}
+.preguntas div{padding-left:5mm}
+.texto p{font-size:15px;line-height:1.6}
+.renglon{border-bottom:.3mm solid #888;height:9mm}
+#vista{overflow-x:auto}
+@media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
+</style>
+<style id="papelcss"></style>
+</head>
+<body>
+<main class="panel" id="app"></main>
+<div id="vista"></div>
+<script src="palabras.js"></script>
+<script src="preguntas.js"></script>
+<script src="lecturas.js"></script>
+<script src="ejercicios.js"></script>
+<script src="/supabase.js"></script>
+<script src="cuenta.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
+const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
+const p=(textContent,className)=>el("p",{textContent,className:className||""});
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sel=Object.assign({nivel:1,tema:"tildes",papel:"carta"},rd("lenguaje:eleccion"));
+const PAPEL={carta:{w:215.9,h:279.4,size:"letter"},a4:{w:210,h:297,size:"A4"}};
+let enMenu=true;
+const conPunto=e=>{const t=e.completa||e.a;return /[.?!:]$/.test(t)?t:t+"."};
+const semilla=()=>1000+Math.floor(Math.random()*9000);
+const semillaJuego=()=>semilla()*7919+Date.now()%7919;
+function lista(id,etiqueta,opciones){
+ const s=el("select",{id});opciones.forEach(([v,t])=>s.add(new Option(t,v)));s.value=sel[id];
+ s.onchange=()=>{sel[id]=id==="nivel"?+s.value:s.value;wr("lenguaje:eleccion",sel);menu();$(id).focus()};
+ return[el("label",{htmlFor:id,textContent:etiqueta}),s];
+}
+function menu(){
+ $("vista").replaceChildren();enMenu=true;
+ const fijo=Cuenta.nivelFijo();if(fijo!==null)sel.nivel=fijo;
+ const r=Cuenta.record(`${sel.nivel}:${sel.tema}`),toca=Cuenta.pendientes(k=>PALABRAS.has(k)),num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()});
+ $("app").replaceChildren(
+  el("p",{},el("a",{href:"/",textContent:"← Todos los cursos"})),
+  el("h1",{textContent:"📖 Curso de Lenguaje"}),
+  p(Cuenta.texto(),"tip"),
+  ...(fijo===null?lista("nivel","Tu curso",NIVELES.map((t,i)=>[i,t])):[el("p",{},el("strong",{textContent:"Tu curso: "+NIVELES[fijo]}))]),
+  toca.length?btn(`🔁 Repaso de hoy (${toca.length} ${toca.length===1?"palabra":"palabras"})`,()=>jugar({tema:"repaso",titulo:"Repaso de hoy",lote:()=>tandaRepaso(toca,semillaJuego())}))
+   :p(Cuenta.hayPalabras()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Practica tildes o letras difíciles, y mañana tendrás tu primer repaso.","tip"),
+  el("h2",{textContent:"Practicar"}),
+  ...lista("tema","Tema",Object.entries(TEMAS)),
+  btn("▶️ Practicar en pantalla (10 ejercicios)",()=>jugar({tema:sel.tema,titulo:TEMAS[sel.tema],lote:()=>tanda(sel.tema,sel.nivel,10,semillaJuego(),Cuenta.vista)})),
+  p(r!=null?`🏆 Tu récord aquí: ${r}/10`:"Todavía no tienes récord en este tema.","tip"),
+  el("h2",{textContent:"Leer y responder"}),
+  ...LECTURAS[sel.nivel].map((l,i)=>{const m=Cuenta.record(`${sel.nivel}:lectura${i+1}`);return btn(`📚 ${l.t}${m!=null?` · 🏆 ${m}/${l.q.length}`:""}`,()=>jugar({tema:"lectura"+(i+1),titulo:l.t,lectura:l,lote:()=>tandaLectura(sel.nivel,i,semillaJuego())}),"sec")}),
+  el("h2",{textContent:"Hojas para imprimir"}),
+  ...lista("papel","Papel de tu impresora",[["carta","Carta"],["a4","A4"]]),
+  el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite la misma hoja)"}),num,
+  btn(`📄 Ejercicios: ${TEMAS[sel.tema]}`,()=>hojaTema(Math.min(9999,Math.max(1000,Math.floor(+num.value)||semilla()))),"sec"),
+  ...LECTURAS[sel.nivel].map((l,i)=>btn(`📄 Lectura: ${l.t}`,()=>hojaLectura(i),"sec")),
+  btn(`📄 Escribir: ${ESCRIBIR[sel.nivel].t}`,hojaEscribir,"sec"));
+}
+function jugar(op){
+ enMenu=false;const {tema,titulo,lectura}=op,nivel=sel.nivel,lote=op.lote(),fallos=[];let i=0,bien=0;
+ // Al salir a mitad de la ronda, las palabras ya respondidas también se guardan en la cuenta.
+ const salir=()=>{if(i<lote.length)Cuenta.sincronizar();menu()};
+ // La lectura queda abierta arriba mientras se responde.
+ const texto=lectura&&el("details",{className:"card lectura",open:true},el("summary",{textContent:lectura.t}),...lectura.p.map(t=>p(t)));
+ const zona=el("div");
+ $("app").replaceChildren(btn("← Menú",salir,"sec"),el("h1",{textContent:titulo}),...(texto?[texto]:[]),zona);
+ window.scrollTo(0,0);
+ const fin=()=>{
+  Cuenta.guardar({f:new Date().toISOString(),nivel,tema,bien,total:lote.length});
+  const h=el("h1",{textContent:"¡Ronda terminada!",tabIndex:-1});
+  $("app").replaceChildren(h,el("div",{className:"card ok"},p(`${bien} / ${lote.length}`,"preg")),
+   ...(fallos.length?[el("h2",{textContent:"Para repasar"}),...fallos.map(e=>p(`${e.k?"":e.t+" → "}${conPunto(e)} ${e.exp}`))]:[]),
+   ...(tema==="repaso"?[]:[btn("Otra ronda",()=>jugar(op))]),btn("Volver al menú",menu,"sec"));
+  window.scrollTo(0,0);h.focus({preventScroll:true});
+ };
+ const paso=()=>{
+  if(i>=lote.length){fin();return}
+  const e=lote[i],botones=[];let listo=false;
+  // Cada botón guarda si es la respuesta correcta.
+  const opcion=(b,correcta)=>{b.correcta=correcta;b.onclick=()=>responder(b);botones.push(b);return b};
+  function responder(b){
+   if(listo)return;listo=true;const acierto=b.correcta;
+   if(acierto)bien++;else fallos.push(e);
+   if(e.k)Cuenta.marcar(e.k,acierto);
+   botones.forEach(x=>{x.disabled=true;if(x.correcta)x.classList.add("bien")});if(!acierto)b.classList.add("mal");
+   const fb=el("div",{className:"card "+(acierto?"ok":"bad")},p(acierto?"¡Correcto! 🎉"+(e.k?" "+(e.completa||e.a):""):`Casi. La respuesta es: ${e.completa||e.a}`),p("💡 "+e.exp));
+   fb.setAttribute("role","status");
+   const sig=btn("Continuar",()=>{i++;paso()});zona.append(fb,sig);sig.focus();sig.scrollIntoView({block:"nearest"});
+  }
+  const partes=[p(`Ejercicio ${i+1} de ${lote.length}${e.clase?" · Pregunta "+({Literal:"literal: está en el texto",Inferencial:"inferencial: busca pistas",Crítica:"crítica: piensa y elige la mejor razón"})[e.clase]:""}`)];
+  if(e.tipo==="tilde"){
+   const fila=el("div",{className:"palabra"},...[...e.t].map((c,j)=>{
+    if(!/[aeiou]/.test(c))return el("span",{textContent:c});
+    const b=opcion(btn(c),j===e.pos);b.setAttribute("aria-label",`Tilde en ${TILDE[c]}, letra ${j+1}`);return b;
+   }));
+   partes.push(el("div",{className:"card"},p("¿Dónde va la tilde? Toca la vocal, o toca \"No lleva tilde\"."),fila),opcion(btn("No lleva tilde","", "op"),e.pos<0));
+  }else{
+   partes.push(el("div",{className:"card"},p(e.t,e.frase?"preg frase":"preg"),...(e.pista?[p(e.pista)]:[])),...e.ops.map(o=>opcion(btn(o,null,"op"),o===e.a)));
+  }
+  zona.replaceChildren(...partes);
+ };
+ paso();
+}
+// ----- Hojas -----
+const datos=()=>el("div",{className:"cab"},el("span",{textContent:"Nombre: ______________________"}),el("span",{textContent:"Fecha: ______________"}));
+const renglones=n=>Array.from({length:n},()=>el("div",{className:"renglon"}));
+const ABC="abc";
+function preguntaHoja(e,i){return el("li",{},el("strong",{textContent:`${i+1}) ${e.t}`}),...(e.pista?[` ${e.pista}`]:[]),...e.ops.map((o,j)=>el("div",{textContent:`${ABC[j]}) ${o}`})))}
+const respuestaHoja=(e,i)=>el("li",{},p(`${i+1}) ${e.ops?ABC[e.ops.indexOf(e.a)]+") ":""}${conPunto(e)}${e.k?"":" "+e.exp}`));
+const palabraHoja=(e,i)=>el("li",{},p(`${i+1}) ${e.completa||e.a}`));
+function mostrarHojas(paginas){
+ enMenu=false;const f=PAPEL[sel.papel];
+ $("papelcss").textContent=`@page{size:${f.size};margin:0}`;
+ $("vista").replaceChildren(...paginas.map(k=>{const h=el("section",{className:"hoja"},...k);h.style.setProperty("--w",f.w+"mm");h.style.setProperty("--h",f.h+"mm");return h}));
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %.","tip"));
+ window.scrollTo(0,0);
+}
+const titulo=t=>el("h2",{textContent:t});
+function hojaTema(n){
+ const palabras=sel.tema==="tildes"||sel.tema==="letras",lote=tanda(sel.tema,sel.nivel,palabras?20:10,n);
+ const t=`Lenguaje · ${NIVELES[sel.nivel]} · ${TEMAS[sel.tema]} · Hoja ${n}`;
+ // En el tema mezclado, cada palabra con tilde lleva su propia instrucción.
+ const linea=(e,i)=>e.tipo==="tilde"?el("li",{},el("strong",{textContent:`${i+1}) ${e.t}`}),palabras?"":" · Escríbela con tilde, si la necesita:"," ______________________")
+  :palabras?el("li",{},el("strong",{textContent:`${i+1}) ${e.t}`}),` (${e.ops.join(" / ")})`,el("div",{textContent:e.pista})):preguntaHoja(e,i);
+ const guia=sel.tema==="tildes"?"Escribe cada palabra otra vez. Pon la tilde si la necesita: algunas no llevan.":sel.tema==="letras"?"Completa cada palabra con la opción correcta. Usa la pista.":"Marca la respuesta correcta.";
+ mostrarHojas([
+  [datos(),titulo(t),p(guia),el("ul",{className:"lista "+(palabras?"dos":"preguntas")},...lote.map(linea))],
+  [titulo("Respuestas · "+t),el("ul",{className:"lista"+(palabras?" dos":"")},...lote.map(palabras?palabraHoja:respuestaHoja))]]);
+ $("app").append(p("La última página tiene las respuestas: sepárala antes de resolver.","tip"));
+}
+function hojaLectura(i){
+ const l=LECTURAS[sel.nivel][i],lote=tandaLectura(sel.nivel,i,1000+i),t=`Lectura · ${NIVELES[sel.nivel]} · ${l.t}`;
+ mostrarHojas([
+  [datos(),titulo(t),el("div",{className:"texto"},...l.p.map(x=>p(x)))],
+  [titulo(`Preguntas · ${l.t}`),el("ul",{className:"lista preguntas"},...lote.map(preguntaHoja)),el("strong",{textContent:`${lote.length+1}) ${l.a}`}),...renglones(6)],
+  [titulo("Respuestas · "+t),el("ul",{className:"lista"},...lote.map(respuestaHoja)),p(`${lote.length+1}) Respuesta libre: léela con un adulto. Debe tener una idea clara y una razón.`)]]);
+ $("app").append(p("La última página tiene las respuestas: sepárala antes de resolver.","tip"));
+}
+function hojaEscribir(){
+ const e=ESCRIBIR[sel.nivel];
+ mostrarHojas([
+  [datos(),titulo(`Escribir · ${NIVELES[sel.nivel]} · ${e.t}`),p("Paso 1. Planifica: anota ideas cortas, sin escribir el texto todavía."),...e.plan.flatMap(x=>[el("strong",{textContent:x}),...renglones(4),p("")])],
+  [titulo(`Paso 2. Escribe tu texto: ${e.t}`),...renglones(17),p(""),el("strong",{textContent:"Paso 3. Revisa y marca:"}),...e.revisa.map(x=>p("☐ "+x)),p("Paso 4. Pide a un adulto que lo lea y pásalo en limpio.")]]);
+}
+$("app").replaceChildren(p("Cargando…"));
+Cuenta.iniciar(()=>{if(enMenu)menu()});
+</script>
+</body>
+</html>

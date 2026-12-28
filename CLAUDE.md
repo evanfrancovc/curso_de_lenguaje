@@ -1,0 +1,23 @@
+# Curso de Lenguaje: guía para agentes
+
+Las reglas completas están en el `CLAUDE.md` del repositorio de la página principal (`<usuario>.github.io`, del mismo dueño que este). **Léelo antes de cambiar algo.** La hoja de ruta (`HOJA_DE_RUTA.md`) y el traspaso (`docs/TRASPASO.md`) están en ese mismo repositorio.
+
+## Lo propio de este curso
+
+- Contenido: `palabras.js` (tildes y letras difíciles), `preguntas.js` (opción múltiple) y `lecturas.js` (lecturas propias y hojas para escribir). `ejercicios.js` arma los ejercicios, `cuenta.js` guarda el avance e `index.html` lo muestra e imprime.
+- Los niveles van de 0 a 3: 5.º y 6.º de primaria, 1.º y 2.º de secundaria.
+- En `TILDES`, el `*` marca la sílaba fuerte. La explicación se calcula sola: después de un cambio, comprueba que la tilde cumple las reglas. No uses palabras que sin tilde significan otra cosa (número/numero), porque salen sin frase.
+- En las preguntas, la respuesta correcta va primero y solo una opción puede ser válida.
+- La misma semilla debe dar la misma hoja. Si agregas o cambias preguntas, avisa que las hojas ya impresas con ese número pueden cambiar.
+- El avance vive en `public.progress` con `course = "lenguaje"`, y en `localStorage` con el prefijo `lenguaje:`. Si agregas un dato, agrégalo también en `juntar`, `completo` y `falta`.
+- El repaso usa las 5 cajas de Inglés. La palabra es su nombre (`t:árbol`, `l:huevo`): si la corriges, empieza de cero.
+- Una redacción no la corrige la computadora: la lee una persona.
+- Las preguntas son públicas: sirven para practicar, no para certificados.
+- Escribe lecturas propias, sin copiar libros y sin nombres de personas reales.
+
+## Lo mínimo, si no puedes abrir las reglas completas
+
+- Habla en español sencillo. "👨" marca lo que decide el papá.
+- Este repositorio es público: sin claves secretas, contraseñas, nombres, correos ni datos de usuarios.
+- Pregunta antes de cambiar la base de datos, borrar, instalar o publicar. Publica solo lo probado.
+- Si aparece una herramienta nueva e importante, propone un material corto para `aprende/` en la página principal (máximo uno por fase).
