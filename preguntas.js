@@ -1,5 +1,5 @@
 // Preguntas de opción múltiple. Un arreglo por nivel (5.º, 6.º, 1.º y 2.º).
-// Cada una: [pregunta, respuesta correcta, [respuestas falsas], explicación].
+// Cada una: [pregunta, respuesta correcta, [respuestas falsas], explicación, "AR" si el tema viene del plan de Argentina].
 // La página mezcla las opciones: aquí la correcta va siempre primero.
 const B="¿Cuál está bien escrita?";
 const FRASES=[
@@ -18,7 +18,15 @@ const FRASES=[
  [B,"Los cóndores vuelan alto. Tienen alas enormes.",["Los cóndores vuelan alto, Tienen alas enormes.","Los cóndores vuelan alto. tienen alas enormes."],"Después de un punto se empieza con mayúscula."],
  [B,"Me gustan los mangos, pero no las uvas.",["Me gustan los mangos pero, no las uvas.","Me gustan, los mangos pero no las uvas."],"La coma va antes de \"pero\", no después."],
  ["Completa: \"___ hermana es alta\".","Tu",["Tú"],"\"Tu\" sin tilde indica de quién es. \"Tú\" con tilde es la persona: tú cantas."],
- ["Completa: \"___ cantas muy bien\".","Tú",["Tu"],"\"Tú\" con tilde es la persona. \"Tu\" sin tilde indica de quién es algo: tu casa."]
+ ["Completa: \"___ cantas muy bien\".","Tú",["Tu"],"\"Tú\" con tilde es la persona. \"Tu\" sin tilde indica de quién es algo: tu casa."],
+ ["Completa: \"___ casa es azul\" (la casa es mía).", "Mi", ["Mí"], "\"Mi\" sin tilde indica de quién es algo. \"Mí\" con tilde es la persona: es para mí."],
+ ["Completa: \"___ perro duerme\".", "El", ["Él"], "\"El\" sin tilde acompaña a un sustantivo. \"Él\" con tilde es la persona."],
+ ["Completa: \"___ quiere jugar conmigo\".", "Él", ["El"], "\"Él\" con tilde reemplaza a una persona: él quiere, él canta."],
+ ["Completa: \"¿___ te llamas?\"", "Cómo", ["Como"], "\"Cómo\" lleva tilde cuando pregunta o exclama."],
+ ["Completa: \"Nado ___ un pez\".", "como", ["cómo"], "\"Como\" sin tilde compara. Con tilde pregunta: ¿cómo estás?"],
+ ["¿Cuál está bien escrita?", "Llegó el circo; todos corrimos a verlo.", ["Llegó el circo; Todos corrimos a verlo.", "Llegó; el circo todos corrimos a verlo."], "El punto y coma separa dos ideas muy unidas. Después de él se sigue con minúscula."],
+ ["En \"baloncesto\" (balón + cesto), ¿qué pasó con la tilde de \"balón\"?", "Desapareció: manda la última palabra", ["Se quedó en la primera palabra", "Ahora hay dos tildes"], "En una palabra compuesta sin guion, solo cuenta la palabra entera: ba-lon-CES-to es llana y termina en vocal."],
+ ["¿Qué palabra compuesta lleva tilde?", "puntapié", ["baloncésto", "tiovívo"], "Una palabra compuesta sigue las reglas como una palabra nueva: puntapié es aguda y termina en vocal."]
 ],
 [
  [B,"Mi abuela (la mamá de mi papá) vive en el campo.",["Mi abuela (la mamá de mi papá vive en el campo.","Mi abuela la mamá) de mi papá vive en el campo."],"Los paréntesis encierran un dato extra. Siempre se abren y se cierran."],
@@ -35,7 +43,15 @@ const FRASES=[
  ["Completa: \"___ llueve, no iremos al río\".","Si",["Sí"],"\"Si\" sin tilde pone una condición."],
  ["Completa: \"¿___ hora es?\"","Qué",["Que"],"\"Qué\" lleva tilde cuando pregunta o exclama."],
  [B,"La Paz y Cochabamba son ciudades de Bolivia.",["La paz y cochabamba son ciudades de Bolivia.","La Paz y Cochabamba son Ciudades de Bolivia."],"Los nombres de ciudades y países llevan mayúscula. La palabra \"ciudades\", no."],
- ["¿Qué indican los puntos suspensivos en \"Abrí la puerta y...\"?","Que la idea queda sin terminar",["Que empieza una lista","Que alguien pregunta"],"Los puntos suspensivos (...) dejan la idea abierta o crean suspenso."]
+ ["¿Qué indican los puntos suspensivos en \"Abrí la puerta y...\"?","Que la idea queda sin terminar",["Que empieza una lista","Que alguien pregunta"],"Los puntos suspensivos (...) dejan la idea abierta o crean suspenso."],
+ ["Completa: \"Un vaso ___ agua\".", "de", ["dé"], "\"De\" sin tilde es una preposición. \"Dé\" con tilde es del verbo dar."],
+ ["Completa: \"Yo no ___ nadar\".", "sé", ["se"], "\"Sé\" con tilde es del verbo saber."],
+ ["Completa: \"¿___ vives?\"", "Dónde", ["Donde"], "\"Dónde\" lleva tilde cuando pregunta."],
+ ["¿Cuál lleva tilde?", "fácilmente", ["léntamente", "felízmente"], "Los adverbios en -mente guardan la tilde del adjetivo: fácil, fácilmente. Lento y feliz no llevan.", "AR"],
+ ["¿Cuál está bien escrita?", "rápidamente", ["rapidamente", "rapidaménte"], "\"Rápida\" lleva tilde, así que \"rápidamente\" también la lleva.", "AR"],
+ ["¿Cuál está bien escrita?", "El Dr. Rojas atiende por la mañana.", ["El dr Rojas atiende por la mañana.", "El Dr Rojas, atiende por la mañana."], "La abreviatura de doctor es \"Dr.\", con mayúscula y punto."],
+ ["Completa: \"Fuimos ___ mercado\".", "al", ["a el"], "\"A\" más \"el\" se juntan en \"al\". De la misma manera, \"de\" más \"el\" forma \"del\"."],
+ ["¿Cuál está bien escrita?", "¡Ay! Me golpeé el dedo.", ["¡Ahí! Me golpeé el dedo.", "¡Hay! Me golpeé el dedo."], "\"Ay\" expresa dolor, \"ahí\" señala un lugar y \"hay\" es del verbo haber."]
 ],
 [
  [B,"Mi hermano, que vive en Tarija, llega mañana.",["Mi hermano, que vive en Tarija llega mañana.","Mi hermano que vive en Tarija, llega mañana."],"Una explicación en medio de la oración va entre dos comas."],
@@ -52,7 +68,15 @@ const FRASES=[
  ["Completa: \"Nadie entiende el ___ de su enojo\".","porqué",["porque","por qué"],"\"El porqué\", junto y con tilde, es un sustantivo: significa \"el motivo\"."],
  [B,"No quiero ir, sino quedarme.",["No quiero ir, si no quedarme.","No quiero ir sino, quedarme."],"\"Sino\", junto, cambia una idea por otra. \"Si no\", separado, es una condición: si no vienes, me voy."],
  ["Completa: \"___ estudias, no aprobarás\".","Si no",["Sino"],"\"Si no\", separado, es una condición con negación."],
- ["¿Para qué sirve el punto y aparte?","Para empezar otro párrafo, con otra idea",["Para terminar el texto completo","Para separar los elementos de una lista"],"Cada párrafo desarrolla una idea. El punto y aparte cierra uno y abre otro."]
+ ["¿Para qué sirve el punto y aparte?","Para empezar otro párrafo, con otra idea",["Para terminar el texto completo","Para separar los elementos de una lista"],"Cada párrafo desarrolla una idea. El punto y aparte cierra uno y abre otro."],
+ ["¿Qué tipo de oración es \"¿Trajiste el libro?\"?", "Interrogativa", ["Exclamativa", "Declarativa"], "La oración interrogativa pregunta algo."],
+ ["¿Qué tipo de oración es \"El Illimani tiene nieve\"?", "Declarativa o enunciativa", ["Imperativa", "Desiderativa"], "La oración declarativa informa de algo. Puede afirmar o negar."],
+ ["¿Qué tipo de oración es \"Ojalá vengas pronto\"?", "Desiderativa", ["Dubitativa", "Imperativa"], "La oración desiderativa expresa un deseo."],
+ ["¿Qué tipo de oración es \"Quizás llueva\"?", "Dubitativa", ["Desiderativa", "Declarativa"], "La oración dubitativa expresa una duda."],
+ ["¿Qué tipo de oración es \"Guarda silencio\"?", "Imperativa", ["Interrogativa", "Dubitativa"], "La oración imperativa ordena, pide o aconseja."],
+ ["¿Cuántas sílabas tiene \"ciudad\"?", "Dos: ciu-dad", ["Tres: ci-u-dad", "Una"], "\"Iu\" forma un diptongo: las dos vocales van en la misma sílaba."],
+ ["¿Qué palabra tiene diptongo?", "puente", ["poeta", "teatro"], "En \"puen-te\" la u y la e van juntas. En \"po-e-ta\" y \"te-a-tro\" hay hiato: se separan."],
+ ["Completa: \"Comí ___ y me duele el estómago\".", "de más", ["demás"], "\"De más\", separado, significa \"en exceso\". \"Los demás\", junto, son los otros.", "AR"]
 ],
 [
  [B,"Trajeron papas, de la chacra; pescado, del lago; y pan, del pueblo.",["Trajeron; papas de la chacra, pescado del lago y, pan del pueblo.","Trajeron papas; de la chacra pescado; del lago y pan; del pueblo."],"El punto y coma separa elementos de una lista que ya llevan comas."],
@@ -69,7 +93,15 @@ const FRASES=[
  ["Completa: \"Ayer ___ tres accidentes\".","hubo",["hubieron"],"Haber con el significado de \"existir\" va en singular: hubo uno, hubo tres."],
  ["Completa: \"Fue un examen difícil; ___, todos aprobaron\".","sin embargo",["por lo tanto","es decir"],"\"Sin embargo\" une dos ideas que se oponen."],
  ["¿Qué función tiene la raya en \"Los ríos —dijo la guía— nacen en la cordillera\"?","Separa las palabras del narrador",["Une dos palabras en una sola","Indica que falta una parte"],"Las rayas marcan el comentario del narrador dentro de lo que dice un personaje."],
- [B,"El camino es largo; la vista, hermosa.",["El camino, es largo; la vista hermosa.","El camino es largo la vista, hermosa."],"La coma de \"la vista, hermosa\" reemplaza al verbo \"es\", que no se repite."]
+ [B,"El camino es largo; la vista, hermosa.",["El camino, es largo; la vista hermosa.","El camino es largo la vista, hermosa."],"La coma de \"la vista, hermosa\" reemplaza al verbo \"es\", que no se repite."],
+ ["¿Qué palabra es sobreesdrújula?", "cuéntamelo", ["murciélago", "canción"], "Suena fuerte una sílaba antes de la antepenúltima: CUÉN-ta-me-lo. Siempre lleva tilde."],
+ ["¿Por qué \"construido\" no lleva tilde?", "Porque \"ui\" cuenta siempre como diptongo", ["Porque es esdrújula", "Porque tiene cuatro sílabas"], "Cons-trui-do es llana y termina en vocal: no lleva tilde."],
+ ["¿Por qué \"baúl\" lleva tilde?", "Porque la ú forma hiato con la a", ["Porque es llana", "Porque termina en l"], "Una i o una u que suena fuerte al lado de a, e u o siempre lleva tilde."],
+ ["¿Qué significa \"aún\", con tilde?", "todavía", ["incluso", "nunca"], "\"Aún no llega\" es \"todavía no llega\". \"Aun\" sin tilde significa \"incluso\": aun los mejores fallan."],
+ ["Completa: \"___ los expertos se equivocan\" (incluso ellos).", "Aun", ["Aún"], "\"Aun\" sin tilde significa \"incluso\"."],
+ ["¿Cuál está bien escrita?", "Dijo que vendría; no obstante, no apareció.", ["Dijo que vendría no obstante, no apareció.", "Dijo, que vendría; no obstante no, apareció."], "\"No obstante\" es un conector: lleva un signo antes y una coma después."],
+ ["¿Cómo queda en estilo indirecto \"Ella dijo: 'Estoy cansada'\"?", "Ella dijo que estaba cansada.", ["Ella dijo que estoy cansada.", "Ella dijo: \"Estaba cansada\"."], "En el estilo indirecto se usa \"que\", sin comillas, y cambian el verbo y la persona.", "AR"],
+ ["¿Cuándo se escribe un título de libro en cursiva o subrayado?", "Cuando lo nombras dentro de un texto", ["Cuando el libro es muy largo", "Nunca: va siempre en mayúsculas"], "En computadora se usa la cursiva; a mano, el subrayado.", "AR"]
 ]
 ];
 const S="¿Qué clase de palabra es \"";
@@ -89,7 +121,17 @@ const GRAMATICA=[
  ["¿En qué tiempo está \"Mañana viajaremos a Sucre\"?","Futuro",["Pasado","Presente"],"\"Mañana\" y \"viajaremos\" hablan de algo que todavía no ocurre."],
  ["¿En qué tiempo está \"Ayer comí sopa\"?","Pasado",["Futuro","Presente"],"\"Ayer\" y \"comí\" hablan de algo que ya ocurrió."],
  ["Completa: \"Las niñas ___ una canción\".","cantan",["canta","cantamos"],"El verbo concuerda con el sujeto: las niñas (ellas) cantan."],
- ["Completa: \"Unos zapatos ___\".","negros",["negras","negro"],"El adjetivo concuerda con el sustantivo: masculino y plural."]
+ ["Completa: \"Unos zapatos ___\".","negros",["negras","negro"],"El adjetivo concuerda con el sustantivo: masculino y plural."],
+ ["¿Qué clase de palabra es \"muchos\" en \"muchos niños\"?", "Determinante indefinido", ["Determinante numeral", "Verbo"], "Muchos, algunos, pocos y varios no dicen una cantidad exacta: son indefinidos."],
+ ["¿Qué clase de palabra es \"tres\" en \"tres llamas\"?", "Determinante numeral", ["Determinante indefinido", "Adjetivo calificativo"], "Los numerales dicen una cantidad exacta o un orden: tres, primero."],
+ ["¿Qué clase de palabra es \"mi\" en \"mi cuaderno\"?", "Determinante posesivo", ["Determinante demostrativo", "Sustantivo"], "Mi, tu, su, nuestro indican de quién es algo."],
+ ["¿Qué clase de palabra es \"aquella\" en \"aquella montaña\"?", "Determinante demostrativo", ["Determinante posesivo", "Determinante numeral"], "Este está cerca, ese un poco más lejos y aquel, lejos."],
+ ["¿Qué clase de palabra es \"ayer\"?", "Adverbio", ["Sustantivo", "Adjetivo"], "Ayer dice cuándo pasa algo. Los adverbios dicen cuándo, dónde, cómo o cuánto."],
+ ["¿Qué clase de palabra es \"y\" en \"pan y queso\"?", "Conjunción", ["Artículo", "Verbo"], "Las conjunciones unen palabras u oraciones: y, o, pero."],
+ ["¿Qué une la palabra \"o\" en \"¿Quieres té o café?\"?", "Dos opciones para elegir", ["Dos cosas que se suman", "Una causa y un efecto"], "\"O\" es una conjunción disyuntiva: hay que elegir."],
+ ["¿Cuál es el núcleo del predicado en \"Los niños juegan fútbol\"?", "juegan", ["niños", "fútbol"], "El núcleo del predicado es el verbo."],
+ ["¿Qué sujeto tiene \"Jugamos toda la tarde\"?", "Tácito: nosotros", ["Expreso: la tarde", "No tiene sujeto"], "No está escrito, pero el verbo \"jugamos\" nos dice que es \"nosotros\"."],
+ ["¿En qué persona está \"tú lees\"?", "Segunda persona", ["Primera persona", "Tercera persona"], "Primera: yo, nosotros. Segunda: tú, ustedes. Tercera: él, ella, ellos."]
 ],
 [
  ["¿En qué modo está el verbo de \"Cierra la ventana\"?","Imperativo",["Indicativo","Subjuntivo"],"El imperativo sirve para dar órdenes, pedir o aconsejar."],
@@ -106,7 +148,17 @@ const GRAMATICA=[
  ["¿Qué clase de palabra es \"rápidamente\"?","Adverbio",["Adjetivo","Sustantivo"],"El adverbio dice cómo, cuándo o dónde se hace algo. Muchos terminan en -mente."],
  ["¿Cuál es el núcleo del sujeto en \"El viejo perro de mi vecino ladra\"?","perro",["vecino","viejo"],"El núcleo es la palabra principal del sujeto. ¿Quién ladra? El perro."],
  ["¿Qué palabra es un sustantivo colectivo?","rebaño",["oveja","ovejas"],"El colectivo nombra un grupo usando el singular: rebaño, equipo, bosque."],
- ["¿Qué oración tiene un verbo en pasado que duraba o se repetía?","Jugábamos en la plaza.",["Jugamos en la plaza mañana.","Jugaremos en la plaza."],"\"Jugábamos\" cuenta algo que se repetía o duraba en el pasado."]
+ ["¿Qué oración tiene un verbo en pasado que duraba o se repetía?","Jugábamos en la plaza.",["Jugamos en la plaza mañana.","Jugaremos en la plaza."],"\"Jugábamos\" cuenta algo que se repetía o duraba en el pasado."],
+ ["¿Qué clase de palabra es \"desde\"?", "Preposición", ["Conjunción", "Adverbio"], "Las preposiciones unen palabras y no cambian: a, ante, con, de, desde, en, hacia, para, por, sin..."],
+ ["¿Qué preposición completa \"Viajo ___ Oruro en tren\"?", "a", ["de el", "ante"], "\"A\" indica el lugar adonde vas."],
+ ["¿Qué clase de conjunción es \"pero\"?", "Adversativa", ["Copulativa", "Disyuntiva"], "Las adversativas oponen ideas: pero, sino, aunque."],
+ ["¿Qué clase de conjunción es \"ni\"?", "Copulativa", ["Adversativa", "Disyuntiva"], "Las copulativas suman: y, e, ni."],
+ ["¿Qué clase de sujeto tiene \"Pedro y Rosa cantan\"?", "Compuesto", ["Simple", "Tácito"], "Tiene dos núcleos: Pedro y Rosa."],
+ ["¿Qué clase de sujeto tiene \"Mi gato duerme\"?", "Simple y expreso", ["Compuesto", "Tácito"], "Tiene un solo núcleo (gato) y está escrito."],
+ ["¿Qué oración es unimembre?", "¡Fuego!", ["El fuego quema.", "Apagaron el fuego."], "No se puede dividir en sujeto y predicado.", "AR"],
+ ["¿Qué conector indica una causa?", "porque", ["entonces", "además"], "\"Porque\" dice la razón de algo."],
+ ["¿Qué conector indica una consecuencia?", "por eso", ["ya que", "primero"], "\"Por eso\" dice lo que pasa después: llovió, por eso no salimos."],
+ ["Completa: \"Cuando llegué, el bus ya ___\".", "había salido", ["salía mañana", "saldrá"], "El pluscuamperfecto cuenta algo que pasó antes de otra acción pasada.", "AR"]
 ],
 [
  [S+"lentamente\"?","Adverbio",["Adjetivo","Conjunción"],"Dice cómo se hace la acción. Los adverbios no cambian de género ni de número."],
@@ -123,7 +175,17 @@ const GRAMATICA=[
  ["¿Qué parte de \"zapatería\" se repite en toda su familia?","zapat-",["-ería","-ía"],"Es la raíz (o lexema): zapato, zapatero, zapatería."],
  ["¿Qué significa el prefijo de \"imposible\"?","No",["Otra vez","Antes"],"El prefijo im- (o in-) niega: imposible es \"no posible\"."],
  ["¿Qué palabra es compuesta?","paraguas",["aguacero","aguado"],"Se forma con dos palabras: para + aguas."],
- ["¿Cuál es el sujeto de \"Llegaron tarde los invitados\"?","los invitados",["tarde","No tiene sujeto"],"El sujeto puede ir después del verbo. ¿Quiénes llegaron? Los invitados."]
+ ["¿Cuál es el sujeto de \"Llegaron tarde los invitados\"?","los invitados",["tarde","No tiene sujeto"],"El sujeto puede ir después del verbo. ¿Quiénes llegaron? Los invitados."],
+ ["¿Qué es un sustantivo colectivo?", "Uno que en singular nombra un grupo", ["Uno que nombra una sola cosa", "Uno que nombra un lugar"], "Ejemplos: bandada, jauría, bosque."],
+ ["¿Cuántos morfemas tiene \"gatos\"?", "Tres: gat-o-s", ["Uno", "Cinco, uno por letra"], "Los morfemas son las partes con significado: la raíz, el género y el número."],
+ ["¿Cuántos fonemas tiene \"queso\"?", "Cuatro: k-e-s-o", ["Cinco, uno por letra", "Dos, uno por sílaba"], "El fonema es un sonido. En \"queso\" la letra u no suena."],
+ ["¿Qué es un fonema?", "Un sonido que puede cambiar el significado", ["Una palabra corta", "La letra con la que empieza una oración"], "Compara \"pata\" y \"bata\": cambia un solo sonido y cambia la palabra."],
+ ["¿Cuál es el artículo neutro?", "lo", ["la", "el"], "Se usa con adjetivos: lo bueno, lo difícil."],
+ ["¿Qué clase de palabra es \"alguien\"?", "Pronombre indefinido", ["Pronombre personal", "Adjetivo calificativo"], "Reemplaza a una persona sin decir quién es."],
+ ["¿Qué clase de palabra es \"mío\" en \"Ese libro es mío\"?", "Pronombre posesivo", ["Verbo", "Preposición"], "Está solo, sin un sustantivo al lado, y dice de quién es."],
+ ["¿En qué grado está \"tan alto como su padre\"?", "Comparativo de igualdad", ["Superlativo", "Comparativo de superioridad"], "Tan... como indica igualdad. Más... que indica superioridad."],
+ ["¿Cuáles son las palabras invariables?", "Adverbio, preposición, conjunción e interjección", ["Verbo y pronombre", "Sustantivo, artículo, adjetivo y pronombre"], "No cambian de género ni de número."],
+ ["¿Qué tiempo usamos para describir en un relato del pasado?", "Pretérito imperfecto: \"la casa era vieja\"", ["Futuro: \"la casa será vieja\"", "Presente: \"la casa es vieja\""], "El imperfecto describe el fondo. El perfecto simple cuenta lo que pasó: \"la puerta se abrió\".", "AR"]
 ],
 [
  ["¿Cuál es el complemento directo en \"Mi tía preparó una sopa\"?","una sopa",["Mi tía","preparó"],"Se puede reemplazar por la, lo, las o los: mi tía la preparó."],
@@ -131,7 +193,7 @@ const GRAMATICA=[
  ["¿Qué oración es compuesta?","Llovía y el río creció.",["El río creció mucho ayer.","El río de mi pueblo creció."],"Tiene dos verbos conjugados: llovía y creció."],
  ["¿Qué oración está en voz pasiva?","El puente fue construido por los vecinos.",["Los vecinos construyeron el puente.","Los vecinos estaban en el puente."],"En la voz pasiva, el sujeto recibe la acción: ser + participio."],
  ["¿Cómo queda \"El perro mordió el hueso\" en voz pasiva?","El hueso fue mordido por el perro.",["El hueso mordió al perro.","El perro ha mordido el hueso."],"El complemento directo pasa a ser el sujeto."],
- ["¿Qué relación expresa \"aunque\" en \"Salí, aunque hacía frío\"?","Una dificultad que no impide la acción",["La causa de la acción","El momento de la acción"],"Es una relación concesiva: hacía frío, pero salí igual."],
+ ["¿Qué relación expresa \"aunque\" en \"Salí, aunque hacía frío\"?","Una dificultad que no impide la acción",["Una condición que debe cumplirse antes","El momento de la acción"],"Es una relación concesiva: hacía frío, pero salí igual."],
  ["¿Qué relación expresa \"así que\" en \"Perdí el bus, así que caminé\"?","Consecuencia",["Causa","Condición"],"Caminar es la consecuencia de perder el bus."],
  ["¿Qué relación expresa la oración \"Si ahorras, podrás viajar\"?","Condición",["Consecuencia","Oposición"],"\"Si\" introduce lo que debe cumplirse primero."],
  ["Completa: \"Si yo ___ tiempo, aprendería quechua\".","tuviera",["tendría","tengo"],"Con \"si\" y una situación imaginaria se usa tuviera o tuviese, no tendría."],
@@ -140,7 +202,17 @@ const GRAMATICA=[
  ["En \"El cielo está nublado\", ¿qué es \"nublado\"?","Atributo",["Complemento directo","Sujeto"],"Con ser, estar y parecer, el atributo dice cómo es o está el sujeto."],
  ["¿Cuál es la proposición subordinada en \"Quiero que me escuches\"?","que me escuches",["Quiero","me"],"Depende del verbo principal, \"quiero\", y no funciona igual sola."],
  ["¿Qué indica \"en la plaza\" en \"Nos vimos en la plaza\"?","Complemento circunstancial de lugar",["Complemento indirecto","Complemento circunstancial de tiempo"],"Responde a la pregunta ¿dónde?"],
- ["¿Qué tiempo verbal es \"había salido\"?","Pretérito pluscuamperfecto",["Pretérito perfecto compuesto","Futuro"],"Es una acción pasada anterior a otra pasada: cuando llegué, ya había salido."]
+ ["¿Qué tiempo verbal es \"había salido\"?","Pretérito pluscuamperfecto",["Pretérito perfecto compuesto","Futuro"],"Es una acción pasada anterior a otra pasada: cuando llegué, ya había salido."],
+ ["¿Cuáles son las partes del signo lingüístico?", "Significante y significado", ["Emisor y receptor", "Sujeto y predicado"], "El significante son los sonidos o letras. El significado es la idea."],
+ ["¿Por qué decimos que el signo lingüístico es arbitrario?", "Porque no hay una razón natural entre la palabra y la cosa", ["Porque lo inventó una sola persona", "Porque cada palabra se parece mucho a la cosa que nombra"], "La misma cosa se llama \"perro\", \"dog\" o \"anu\" (en aimara)."],
+ ["¿Qué estudia la sintaxis?", "Cómo se ordenan las palabras en la oración", ["Cómo suenan las letras al pronunciarlas", "El origen de las ciudades"], "La fonología estudia los sonidos y la semántica, el significado."],
+ ["¿Qué estudia la semántica?", "El significado de las palabras", ["La forma de la letra", "El volumen de la voz"], "Por ejemplo, los sinónimos y las palabras con varios significados."],
+ ["¿Qué estudia la morfología?", "La forma de las palabras y sus partes", ["El orden de los párrafos", "Las rimas de un poema"], "Por ejemplo, raíces, prefijos y sufijos."],
+ ["¿Cuál es el núcleo del sintagma nominal \"la antigua plaza del pueblo\"?", "plaza", ["antigua", "pueblo"], "El núcleo de un sintagma nominal es el sustantivo principal."],
+ ["En \"La antigua plaza está llena\", ¿qué es \"antigua\"?", "Modificador del núcleo del sujeto", ["Núcleo del predicado", "Complemento indirecto"], "Acompaña a \"plaza\", que es el núcleo."],
+ ["¿Cuál es el sintagma verbal en \"Mi abuela teje una manta\"?", "teje una manta", ["Mi abuela", "una manta"], "El sintagma verbal es el verbo con sus complementos."],
+ ["¿Cuál es el complemento circunstancial en \"Entrenamos con entusiasmo\"?", "con entusiasmo (de modo)", ["Entrenamos (de tiempo)", "No tiene"], "Responde a la pregunta ¿cómo?"],
+ ["¿Qué verbo es copulativo?", "ser", ["correr", "comprar"], "Ser, estar y parecer unen al sujeto con una cualidad: ella es alta."]
 ]
 ];
 const TEXTOS=[
@@ -157,9 +229,17 @@ const TEXTOS=[
  ["¿Qué parte de una carta va primero?","El lugar y la fecha",["La despedida","La firma"],"Una carta lleva lugar y fecha, saludo, mensaje, despedida y firma."],
  ["¿Quién cuenta lo que pasa en un cuento?","El narrador",["El lector","El título"],"El narrador es la voz que cuenta. El autor es la persona que lo escribió."],
  ["¿Qué es describir?","Decir cómo es algo o alguien",["Dar una orden","Contar un chiste"],"Al describir usamos muchos adjetivos."],
- ["¿Qué oración describe?","La casa es pequeña y tiene techo rojo.",["Entra a la casa.","¿Quién vive en la casa?"],"Dice cómo es la casa."],
+ ["¿Qué oración describe?","La casa es pequeña y tiene techo rojo.",["¿Cuántas personas viven en la casa?","Entra a la casa."],"Dice cómo es la casa."],
  ["¿Para qué sirve el título de un texto?","Para anunciar de qué trata",["Para decir cuántas páginas tiene","Para despedirse"],"Leer el título te ayuda a imaginar el tema antes de empezar."],
- ["¿Dónde buscas el significado de una palabra?","En el diccionario",["En el calendario","En un mapa"],"El diccionario ordena las palabras por el alfabeto y explica su significado."]
+ ["¿Dónde buscas el significado de una palabra?","En el diccionario",["En el calendario","En un mapa"],"El diccionario ordena las palabras por el alfabeto y explica su significado."],
+ ["¿Para qué sirve un folleto?", "Para informar de forma breve y con imágenes", ["Para guardar secretos", "Para contar una historia inventada con capítulos"], "Suele ser una hoja doblada, con títulos, imágenes y textos cortos."],
+ ["¿Qué es un texto discontinuo?", "Uno que se lee por partes, como un horario", ["Uno al que le faltan páginas", "Una novela con capítulos"], "Mapas, tablas, horarios y gráficos no se leen de corrido."],
+ ["¿Qué busca un artículo informativo?", "Explicar un tema con datos reales", ["Hacer reír con chistes", "Dar una orden"], "Tiene título, introducción, desarrollo y conclusión."],
+ ["¿Qué tiene un reportaje que no tiene una noticia corta?", "Más investigación, con entrevistas y detalles", ["Versos que riman", "Personajes inventados que viven una aventura"], "El reportaje trata un tema a fondo."],
+ ["\"Tus manos son suaves como el algodón\". ¿Qué es?", "Un símil", ["Una metáfora", "Una rima"], "Compara dos cosas con la palabra \"como\"."],
+ ["\"La luna es un plato de leche\". ¿Qué es?", "Una metáfora", ["Un símil", "Una noticia"], "Dice que una cosa es otra, sin usar \"como\"."],
+ ["¿Qué es una síntesis?", "Lo más importante de un texto, con pocas palabras", ["Un dibujo del autor", "La primera página del texto, copiada sin cambios"], "Para hacerla: lee, subraya las ideas principales y escríbelas con tus palabras."],
+ ["¿Para qué sirve un esquema?", "Para ver ordenadas las ideas de un tema", ["Para copiar el texto completo sin errores", "Para decorar el cuaderno"], "Usa palabras clave unidas con llaves o flechas."]
 ],
 [
  ["¿Cuál es una onomatopeya?","¡Tic, tac!",["¡Hola!","reloj"],"La onomatopeya imita un sonido: tic, tac es el del reloj."],
@@ -167,16 +247,24 @@ const TEXTOS=[
  ["¿Qué onomatopeya sirve para alguien que toca la puerta?","¡Toc, toc!",["¡Miau!","¡Achís!"],"Toc, toc imita los golpes en la puerta."],
  ["¿Qué es una autobiografía?","La historia de una vida contada por la misma persona",["La historia de una vida contada por otra persona","Una historia inventada sobre animales"],"Auto- significa \"por uno mismo\". Si la escribe otra persona, es una biografía."],
  ["¿Qué oración podría estar en una autobiografía?","Nací en Potosí y crecí con mis abuelos.",["El pintor nació en Potosí en 1900.","Mezcla la harina con el agua."],"Está en primera persona: nací, crecí, mis."],
- ["¿Cómo se suele ordenar una autobiografía?","Por el tiempo: de lo más antiguo a lo más reciente",["Por el alfabeto","Del hecho más corto al más largo"],"Es un orden cronológico, aunque algunos autores lo cambian a propósito."],
- ["¿Qué se hace primero al escribir un texto?","Planificar: pensar el tema, el lector y las ideas",["Corregir las tildes","Pasarlo en limpio"],"Los pasos son planificar, escribir un borrador, revisar y pasar en limpio."],
- ["¿Para qué sirve el borrador?","Para probar las ideas y después mejorarlas",["Para entregarlo sin leerlo","Para copiar de otro libro"],"Nadie escribe perfecto a la primera. El borrador se corrige."],
- ["¿Qué revisas al final de escribir?","Que se entienda y que la ortografía esté bien",["Que tenga muchas páginas","Que la letra sea grande"],"Leerlo en voz alta ayuda a encontrar errores."],
+ ["¿Cómo se suele ordenar una autobiografía?","Por el tiempo: de lo más antiguo a lo más reciente",["Por la importancia: primero lo que más me gusta contar","Del hecho más corto al más largo"],"Es un orden cronológico, aunque algunos autores lo cambian a propósito."],
+ ["¿Qué se hace primero al escribir un texto?","Planificar: pensar el tema, el lector y las ideas",["Corregir las tildes","Pasar el texto en limpio con buena letra"],"Los pasos son planificar, escribir un borrador, revisar y pasar en limpio."],
+ ["¿Para qué sirve el borrador?","Para probar las ideas y después mejorarlas",["Para copiar de otro libro","Para entregarlo tal como salió la primera vez"],"Nadie escribe perfecto a la primera. El borrador se corrige."],
+ ["¿Qué revisas al final de escribir?","Que se entienda y que la ortografía esté bien",["Que la letra sea grande","Que tenga muchas páginas y palabras difíciles"],"Leerlo en voz alta ayuda a encontrar errores."],
  ["¿Qué es la idea principal de un párrafo?","Lo más importante que dice",["La oración más larga","La última palabra"],"Si la quitas, el párrafo pierde su sentido."],
  ["\"Las abejas ayudan a las plantas. Llevan polen de flor en flor. Así nacen frutos\". ¿Cuál es la idea principal?","Las abejas ayudan a las plantas.",["Las flores tienen polen.","Los frutos son ricos."],"Las otras oraciones explican cómo ayudan."],
  ["¿Cómo se escribe lo que dice cada personaje en una historieta?","En un globo",["En un pie de página","En el índice"],"El globo apunta hacia el personaje que habla."],
- ["¿Qué es una leyenda?","Un relato tradicional que suele explicar el origen de algo",["Una noticia del día","Las instrucciones de un juego"],"Mezcla lugares o hechos conocidos con cosas fantásticas."],
+ ["¿Qué es una leyenda?","Un relato tradicional que suele explicar el origen de algo",["Una noticia que se publicó esta semana en el periódico","Las instrucciones de un juego"],"Mezcla lugares o hechos conocidos con cosas fantásticas."],
  ["¿Qué pregunta responde una noticia?","Qué pasó, a quién, cuándo y dónde",["Qué ingredientes lleva","Cuál es la moraleja"],"También puede explicar cómo y por qué pasó."],
- ["¿Qué palabra ayuda a mostrar el orden de los pasos?","Después",["Pero","Quizás"],"Primero, después, luego y finalmente son palabras que ordenan."]
+ ["¿Qué palabra ayuda a mostrar el orden de los pasos?","Después",["Pero","Quizás"],"Primero, después, luego y finalmente son palabras que ordenan."],
+ ["¿Qué debe tener un buen afiche?", "Una imagen, un mensaje corto y datos importantes", ["Un índice", "Muchos párrafos largos con letra pequeña"], "Se lee de lejos y en pocos segundos."],
+ ["¿Cuáles son las partes de un discurso?", "Introducción, desarrollo y conclusión", ["Título, estrofas, coro y despedida", "Ingredientes y pasos"], "Primero saludas y presentas el tema, luego das tus ideas y al final cierras."],
+ ["¿Cómo se llama la parte de la canción que se repite?", "Coro o estribillo", ["Título", "Compás"], "Las estrofas cambian; el coro vuelve igual."],
+ ["¿Qué es un testimonio?", "El relato de alguien que vivió o vio un hecho", ["Una lista de reglas", "Un cuento inventado donde todo es fantástico"], "Se cuenta en primera persona: yo estuve, yo vi."],
+ ["¿Qué son las partes de la técnica SQA?", "Lo que sé, lo que quiero saber y lo que aprendí", ["Sumar, quitar y agregar", "Lo que leo, lo que copio y lo que memorizo"], "Llenas las dos primeras columnas antes de leer y la tercera al final."],
+ ["¿Qué diferencia a una novela corta de un cuento?", "Es más larga y desarrolla más a los personajes", ["Tiene un solo personaje y ningún problema", "Siempre es de terror"], "El cuento suele centrarse en un solo conflicto."],
+ ["¿Qué crea el ambiente en un cuento de miedo?", "Los lugares, los sonidos y la oscuridad que describe", ["El número de páginas y el tamaño de la letra", "El precio del libro"], "Los detalles hacen que el lector imagine y sienta temor."],
+ ["\"¡Cuidado, piso mojado!\". ¿Qué intención tiene?", "Advertir", ["Contar una historia", "Agradecer"], "Un mensaje también puede informar, persuadir o hacer reflexionar."]
 ],
 [
  ["\"Tus ojos son como estrellas\". ¿Qué figura es?","Símil",["Metáfora","Onomatopeya"],"El símil compara usando \"como\", \"igual que\" o \"parece\"."],
@@ -190,10 +278,18 @@ const TEXTOS=[
  ["¿Cuál es una descripción objetiva?","La mesa mide un metro y es de madera.",["La mesa es preciosa.","La mesa me trae recuerdos."],"Da datos que se pueden comprobar, sin opiniones."],
  ["¿Cuál es una descripción subjetiva?","Es el parque más alegre del mundo.",["El parque tiene cuatro bancos.","El parque abre a las ocho."],"Expresa una opinión o un sentimiento."],
  ["¿Qué haces en una lectura literal?","Encontrar lo que el texto dice con claridad",["Dar tu opinión sobre el texto","Imaginar otro final"],"La respuesta está escrita: puedes señalarla con el dedo."],
- ["¿Qué haces en una lectura inferencial?","Descubrir lo que no está escrito, usando pistas",["Copiar una oración del texto","Contar las palabras"],"Inferir es sacar una conclusión a partir de lo que sí dice el texto."],
+ ["¿Qué haces en una lectura inferencial?","Descubrir lo que no está escrito, usando pistas",["Contar las palabras","Copiar las oraciones más importantes del texto"],"Inferir es sacar una conclusión a partir de lo que sí dice el texto."],
  ["¿Qué haces en una lectura crítica?","Opinar sobre el texto dando razones",["Buscar una fecha en el texto","Leer solo el título"],"No basta con \"me gustó\": hay que decir por qué."],
  ["\"Ana guardó el paraguas mojado\". ¿Qué se puede inferir?","Estuvo lloviendo",["Ana compró un paraguas","Ana está triste"],"El texto no lo dice, pero el paraguas mojado es una pista."],
- ["¿Qué hace un símil que no hace una metáfora?","Usa una palabra para comparar, como \"como\"",["Imita un sonido","Exagera una cantidad"],"\"Fuerte como un toro\" es símil. \"Es un toro\" es metáfora."]
+ ["¿Qué hace un símil que no hace una metáfora?","Usa una palabra para comparar, como \"como\"",["Imita un sonido, como el de una campana","Exagera una cantidad"],"\"Fuerte como un toro\" es símil. \"Es un toro\" es metáfora."],
+ ["¿Qué es la denotación?", "El significado directo de una palabra", ["El significado figurado", "El sonido de una palabra"], "\"Corazón\" como órgano del cuerpo es denotación."],
+ ["\"Mi hermana tiene un corazón de oro\". ¿Qué uso es?", "Connotativo o figurado", ["Denotativo o directo", "Un error"], "No habla de metal: quiere decir que es muy buena."],
+ ["¿Qué diferencia a una fotonovela de una historieta?", "Usa fotografías en vez de dibujos", ["Es siempre real", "Cuenta la historia sin usar diálogos"], "Las dos cuentan una historia con imágenes y globos de texto."],
+ ["¿Cómo se llama cada cuadro de una historieta?", "Viñeta", ["Estrofa", "Párrafo"], "Las viñetas se leen de izquierda a derecha y de arriba abajo."],
+ ["¿Qué función cumple el dibujo de una célula en un libro de ciencias?", "Informar o explicar", ["Convencer de comprar", "Decorar solamente"], "Las imágenes también pueden persuadir, emocionar o embellecer."],
+ ["¿Qué función cumple la imagen de un refresco helado en un anuncio?", "Persuadir", ["Explicar una ciencia", "Ordenar una lista"], "Quiere que tengas ganas de comprarlo."],
+ ["En \"La casa dormía bajo la lluvia\", ¿qué lenguaje se usa?", "Poético", ["Técnico", "Periodístico"], "El lenguaje poético usa figuras para expresar belleza y sentimientos."],
+ ["¿Qué orden sigue la nota de una enciclopedia sobre las abejas?", "Definición, características y ejemplos", ["Saludo, pedido y despedida", "Inicio, nudo y desenlace"], "Es un texto expositivo: explica un tema en presente.", "AR"]
 ],
 [
  ["\"Te lo he dicho un millón de veces\". ¿Qué figura es?","Hipérbole",["Símil","Anáfora"],"La hipérbole exagera para dar fuerza a la idea."],
@@ -202,14 +298,22 @@ const TEXTOS=[
  ["\"Lo escuché en un silencio ruidoso\". ¿Qué figura es?","Oxímoron",["Anáfora","Símil"],"Junta dos palabras de significado opuesto: silencio y ruidoso."],
  ["¿Cuál es la tesis de un texto argumentativo?","La opinión que el autor defiende",["El resumen final","Una anécdota divertida"],"Los argumentos son las razones que apoyan la tesis."],
  ["¿Cuál es un argumento a favor de reciclar?","Reduce la basura que llega al río.",["Reciclar es una palabra larga.","Todos deberían reciclar porque sí."],"Un argumento da una razón. \"Porque sí\" no explica nada."],
- ["¿Cuál es un hecho y no una opinión?","El agua hierve a menor temperatura en lugares altos.",["Vivir en lugares altos es mejor.","El agua fría es más rica."],"Un hecho se puede comprobar. Una opinión depende de cada persona."],
+ ["¿Cuál es un hecho y no una opinión?","El agua hierve a menor temperatura en lugares altos.",["El agua fría es más rica.","Vivir en lugares altos es mejor que vivir en el valle."],"Un hecho se puede comprobar. Una opinión depende de cada persona."],
  ["¿Qué conector sirve para agregar otro argumento?","además",["sin embargo","por ejemplo"],"Además suma ideas. \"Sin embargo\" opone y \"por ejemplo\" aclara."],
  ["\"Yo abrí la puerta y vi la carta\". ¿Qué narrador es?","Protagonista (primera persona)",["Omnisciente (tercera persona)","No hay narrador"],"Cuenta su propia historia usando \"yo\"."],
  ["\"Marta sonreía, pero por dentro tenía miedo y nadie lo sabía\". ¿Qué narrador es?","Omnisciente",["Protagonista","Testigo que solo cuenta lo que ve"],"Lo sabe todo, hasta lo que los personajes piensan y sienten."],
  ["¿Qué busca un texto expositivo?","Explicar un tema con claridad",["Convencer de una opinión","Contar una aventura"],"Informa y explica, sin intentar convencer."],
  ["¿Qué género literario está escrito para ser representado?","Dramático",["Lírico","Narrativo"],"El teatro usa diálogos y acotaciones, que indican qué hacen los actores."],
- ["¿Qué son las acotaciones en una obra de teatro?","Indicaciones para los actores y la escena",["Los aplausos del público","Las palabras que riman"],"Suelen ir entre paréntesis: (Sale corriendo)."],
+ ["¿Qué son las acotaciones en una obra de teatro?","Indicaciones para los actores y la escena",["Los aplausos del público","Palabras que los actores dicen al público"],"Suelen ir entre paréntesis: (Sale corriendo)."],
  ["¿Qué debes hacer si copias una frase de otro autor en tu trabajo?","Ponerla entre comillas y decir de quién es",["Cambiarle una palabra y no avisar","Borrar el nombre del autor"],"Citar es honesto. Copiar sin decirlo es plagio."],
- ["¿Qué hace un buen resumen?","Dice las ideas principales con menos palabras",["Copia el primer párrafo","Agrega tu opinión"],"El resumen es fiel al texto. Tu opinión va en un comentario."]
+ ["¿Qué hace un buen resumen?","Dice las ideas principales con menos palabras",["Agrega tu opinión","Copia los párrafos más largos del texto"],"El resumen es fiel al texto. Tu opinión va en un comentario."],
+ ["¿Qué cuenta una crónica?", "Hechos en el orden en que ocurrieron", ["Hechos inventados sobre el futuro", "Solo opiniones"], "Viene de \"cronos\", tiempo. Puede ser periodística, histórica o literaria."],
+ ["¿En qué se diferencian la biografía y la autobiografía?", "En quién escribe: otra persona o el mismo protagonista", ["En que una es falsa", "En la extensión: la biografía siempre es más larga"], "La autobiografía usa \"yo\"; la biografía, \"él\" o \"ella\"."],
+ ["¿Qué es una caricatura en palabras?", "Una descripción que exagera los rasgos", ["Un resumen", "Una descripción con medidas exactas"], "Busca hacer reír o criticar: \"era una nariz con un hombre pegado\"."],
+ ["¿Cómo empieza una carta formal?", "Con lugar, fecha y un saludo respetuoso", ["Con \"¡Hola, amigo!\"", "Con un chiste para caer bien al lector"], "Por ejemplo: \"Señora directora:\". Se usa \"usted\"."],
+ ["¿Qué es la coherencia de un texto?", "Que todas las ideas hablen del mismo tema y tengan orden", ["Que tenga muchas palabras difíciles", "Que todas las oraciones tengan el mismo número de palabras"], "Un texto coherente se entiende como un todo."],
+ ["¿Qué es la cohesión de un texto?", "Que las oraciones estén bien unidas con conectores y pronombres", ["Que cada párrafo trate de un tema distinto y sin relación", "Que sea muy corto"], "Los conectores, sinónimos y pronombres enlazan las ideas."],
+ ["¿Qué tiene un buen párrafo?", "Una idea principal y otras que la explican", ["Muchas ideas distintas en pocas palabras", "Una palabra por línea"], "Al cambiar de idea principal, cambia de párrafo."],
+ ["¿Qué incluye una reseña de un libro?", "Un resumen breve y una opinión con razones", ["El libro completo", "Una copia del primer capítulo y del último"], "La reseña ayuda a otros a decidir si quieren leerlo.", "AR"]
 ]
 ];
