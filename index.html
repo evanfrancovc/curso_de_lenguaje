@@ -26,7 +26,12 @@ h2{margin:24px 0 0}
 .palabra button.bien{background:#eafaf0;border-color:#2e9e5b}.palabra button.mal{background:#fdeeee;border-color:#d9534f}
 .tip{color:#6a6590;font-size:14px}
 .lectura{line-height:1.6}.lectura p,.texto p{white-space:pre-line}
-.ejemplo{color:#5b45e0;font-weight:600;margin-top:-8px}
+.leccion p{line-height:1.6;margin:0 0 8px}
+.leccion h2{margin:24px 0 8px}.leccion h3{margin:16px 0 4px}
+.ejemplos{margin:0 0 12px;padding-left:20px;color:#5b45e0;font-weight:600;line-height:1.6}
+.leccion ol{margin:0 0 8px;padding-left:24px;line-height:1.6}
+.leccion .card h3{margin-top:0}
+.enlace{display:inline-block;padding:10px 0 0;font-weight:600}
 summary{cursor:pointer;font-weight:700}
 .hoja{background:#fff;margin:16px auto;box-sizing:border-box;padding:14mm;box-shadow:0 2px 12px #0002;width:var(--w);min-height:var(--h);color:#000;font-size:13px}
 .cab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5mm}
@@ -37,6 +42,11 @@ summary{cursor:pointer;font-weight:700}
 .preguntas li{margin-bottom:4mm}
 .preguntas div{padding-left:5mm}
 .texto p{font-size:15px;line-height:1.6}
+.hoja.leccion h2{margin:4mm 0 2mm}.hoja.leccion h2:first-child{margin-top:0}
+.hoja.leccion h3{font-size:13px;margin:2mm 0 .5mm}
+.hoja.leccion p,.hoja.leccion ul,.hoja.leccion ol{line-height:1.4;margin-bottom:1mm}
+.hoja .ejemplos{color:#000;font-weight:400;font-style:italic}
+.hoja .card{border:0;padding:0;margin:0}
 .renglon{border-bottom:.3mm solid #888;height:9mm}
 #vista{overflow-x:auto}#vista:empty{display:none}
 @media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
@@ -53,11 +63,15 @@ a[href="/"]{display:inline-block;padding:12px 0}
 <script src="preguntas-mas.js"></script>
 <script src="lecturas.js"></script>
 <script src="lecciones.js"></script>
+<script src="lecciones-5p.js"></script>
+<script src="lecciones-6p.js"></script>
+<script src="lecciones-1s.js"></script>
+<script src="lecciones-2s.js"></script>
 <script src="ejercicios.js"></script>
 <script src="/supabase.js"></script>
 <script src="/comun/v1/avance.js"></script>
 <script>
-const Cuenta=crearAvance({curso:"lenguaje",prefijo:"lenguaje",partes:["box"],porNivel:true});
+const Cuenta=crearAvance({curso:"lenguaje",prefijo:"lenguaje",partes:["box","leidas"],porNivel:true});
 const $=id=>document.getElementById(id);
 function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
 const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
@@ -85,10 +99,10 @@ function menu(){
   ...(fijo===null?lista("nivel","Tu curso",NIVELES.map((t,i)=>[i,t])):[el("p",{},el("strong",{textContent:"Tu curso: "+NIVELES[fijo]}))]),
   toca.length?btn(`🔁 Repaso de hoy (${toca.length} ${toca.length===1?"palabra":"palabras"})`,()=>jugar({tema:"repaso",titulo:"Repaso de hoy",lote:()=>tandaRepaso(toca,semillaJuego())}))
    :p(Cuenta.hayRepaso()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Practica tildes o letras difíciles, y mañana tendrás tu primer repaso.","tip"),
-  el("h2",{textContent:"Practicar"}),
+  el("h2",{textContent:"Aprender y practicar"}),
   ...lista("tema","Tema",Object.entries(TEMAS)),
-  ...(sel.tema==="mezclado"?[]:[explicacion()]),
-  btn("▶️ Practicar en pantalla (10 ejercicios)",()=>jugar({tema:sel.tema,titulo:TEMAS[sel.tema],lote:()=>tanda(sel.tema,sel.nivel,10,semillaJuego(),Cuenta.vista)})),
+  ...(sel.tema==="mezclado"?[p("Este tema junta todos los demás. Primero lee sus lecciones.","tip")]:[p(LECCIONES[sel.nivel][sel.tema].i),btn(`📘 1. Aprender: leer la lección${Cuenta.leida(claveLeccion())?" (✅ leída)":""}`,leccion)]),
+  btn(sel.tema==="mezclado"?"▶️ Practicar en pantalla (10 ejercicios)":"▶️ 2. Practicar en pantalla (10 ejercicios)",practicar,sel.tema==="mezclado"||Cuenta.leida(claveLeccion())?"":"sec"),
   p(r!=null?`🏆 Tu récord aquí: ${r}/10`:"Todavía no tienes récord en este tema.","tip"),
   el("h2",{textContent:"Leer y responder"}),
   ...lista("lectura","Lectura",LECTURAS[sel.nivel].map((l,i)=>{const m=Cuenta.record(`${sel.nivel}:lectura${i+1}`);return[i,`${i+1}. ${l.t}${m!=null?` · 🏆 ${m}/${l.q.length}`:""}`]})),
@@ -96,14 +110,32 @@ function menu(){
   el("h2",{textContent:"Hojas para imprimir"}),
   ...lista("papel","Papel de tu impresora",[["carta","Carta"],["a4","A4"]]),
   el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite la misma hoja)"}),num,
+  ...(sel.tema==="mezclado"?[]:[btn(`📄 Lección: ${TEMAS[sel.tema]}`,hojaLeccion,"sec")]),
   btn(`📄 Ejercicios: ${TEMAS[sel.tema]}`,()=>hojaTema(Math.min(9999,Math.max(1000,Math.floor(+num.value)||semilla()))),"sec"),
   btn(`📄 Lectura: ${LECTURAS[sel.nivel][sel.lectura].t}`,()=>hojaLectura(sel.lectura),"sec"),
   ...lista("escribir","Para escribir",ESCRIBIR[sel.nivel].map((e,i)=>[i,e.t])),
   btn("📄 Hoja para planificar y escribir",hojaEscribir,"sec"));
 }
-// Resumen del tema para leer antes de practicar.
-function explicacion(){
- return el("details",{className:"card"},el("summary",{textContent:`📘 Explicación: ${TEMAS[sel.tema]}`}),...LECCIONES[sel.nivel][sel.tema].flatMap(([idea,ejemplo])=>[p(idea),p(ejemplo,"ejemplo")]));
+const practicar=()=>jugar({tema:sel.tema,titulo:TEMAS[sel.tema],lote:()=>tanda(sel.tema,sel.nivel,10,semillaJuego(),Cuenta.vista)});
+// ----- Lección -----
+const claveLeccion=()=>`${sel.nivel}:${sel.tema}`;
+const puntos=l=>el("ul",{className:"ejemplos"},...l.map(t=>el("li",{textContent:t})));
+// Las partes de la lección, en bloques que no se cortan al imprimir.
+const reglas=l=>l.p.map(([t,texto,ejemplos])=>el("div",{},el("h3",{textContent:t}),p(texto),puntos(ejemplos)));
+const resueltos=l=>l.r.map(([enunciado,pasos,respuesta])=>el("div",{className:"card"},el("h3",{textContent:enunciado}),el("ol",{},...pasos.map(t=>el("li",{textContent:t}))),el("p",{},el("strong",{textContent:"Respuesta: "+respuesta}))));
+const errores=l=>l.e.map(([mal,bien,porque])=>el("div",{className:"card"},p("❌ "+mal),el("p",{},el("strong",{textContent:"✅ "+bien})),p(porque)));
+const enlaces=()=>ENLACES[sel.tema].filter(([niveles])=>niveles.includes(sel.nivel)).map(([,t,nota,href])=>el("li",{},el("a",{className:"enlace",href,target:"_blank",rel:"noopener noreferrer",textContent:t+" ↗"}),p(nota,"tip")));
+function leccion(){
+ enMenu=false;const l=LECCIONES[sel.nivel][sel.tema],h=el("h1",{textContent:"📘 "+TEMAS[sel.tema],tabIndex:-1});
+ const leida=()=>Cuenta.leer(claveLeccion());
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),h,p(NIVELES[sel.nivel],"tip"),
+  el("div",{className:"leccion"},p(l.i),
+   el("h2",{textContent:"La explicación"}),...reglas(l),
+   el("h2",{textContent:"Ejercicios resueltos, paso a paso"}),...resueltos(l),
+   el("h2",{textContent:"Errores comunes"}),...errores(l),
+   el("h2",{textContent:"Para saber más"}),p("Son páginas de otras personas, gratis y en español. Se abren aparte. Si una no abre, avisa a tu papá o mamá.","tip"),el("ul",{className:"lista"},...enlaces())),
+  btn("▶️ Practicar ahora (10 ejercicios)",()=>{leida();practicar()}),btn("✅ Ya la leí: volver al menú",()=>{leida();menu()},"sec"));
+ window.scrollTo(0,0);h.focus({preventScroll:true});
 }
 function jugar(op){
  enMenu=false;const {tema,titulo,lectura}=op,nivel=sel.nivel,lote=op.lote(),fallos=[];let i=0,bien=0;
@@ -112,13 +144,17 @@ function jugar(op){
  // La lectura queda abierta arriba mientras se responde.
  const texto=lectura&&el("details",{className:"card lectura",open:true},el("summary",{textContent:lectura.t}),...lectura.p.map(t=>p(t)));
  const zona=el("div");
- $("app").replaceChildren(btn("← Menú",salir,"sec"),el("h1",{textContent:titulo}),...(texto?[texto]:[]),zona);
+ const conLeccion=tema in LECCIONES[nivel];
+ // Las reglas quedan cerradas a mano por si hacen falta en medio de la ronda.
+ $("app").replaceChildren(btn("← Menú",salir,"sec"),el("h1",{textContent:titulo}),...(texto?[texto]:[]),
+  ...(conLeccion?[el("details",{className:"card leccion"},el("summary",{textContent:"📘 Ver las reglas"}),...reglas(LECCIONES[nivel][tema]))]:[]),zona);
  window.scrollTo(0,0);
  const fin=()=>{
   Cuenta.guardar({f:new Date().toISOString(),nivel,tema,bien,total:lote.length});
   const h=el("h1",{textContent:"¡Ronda terminada!",tabIndex:-1});
   $("app").replaceChildren(h,el("div",{className:"card ok"},p(`${bien} / ${lote.length}`,"preg")),
    ...(fallos.length?[el("h2",{textContent:"Para repasar"}),...fallos.map(e=>p(`${e.k?"":e.t+" → "}${conPunto(e)} ${e.exp}`))]:[]),
+   ...(conLeccion&&fallos.length?[btn("📘 Volver a la lección",leccion)]:[]),
    ...(tema==="repaso"?[]:[btn("Otra ronda",()=>jugar(op))]),btn("Volver al menú",menu,"sec"));
   window.scrollTo(0,0);h.focus({preventScroll:true});
  };
@@ -165,6 +201,18 @@ function mostrarHojas(paginas){
  window.scrollTo(0,0);
 }
 const titulo=t=>el("h2",{textContent:t});
+// La lección ocupa varias hojas: se mide cada bloque y, si no entra, pasa a la hoja siguiente.
+function hojaLeccion(){
+ const l=LECCIONES[sel.nivel][sel.tema],conTitulo=(t,bloques)=>{bloques[0].prepend(titulo(t));return bloques};
+ const bloques=[el("div",{},titulo(`Lección · ${NIVELES[sel.nivel]} · ${TEMAS[sel.tema]}`),p(l.i)),...reglas(l),...conTitulo("Ejercicios resueltos",resueltos(l)),...conTitulo("Errores comunes",errores(l)),p("En la lección en pantalla hay enlaces para saber más.")];
+ mostrarHojas([[]]);
+ const hoja=$("vista").firstChild,alto=hoja.getBoundingClientRect().height;hoja.classList.add("leccion");
+ let actual=hoja;
+ bloques.forEach(b=>{
+  actual.append(b);
+  if(actual.getBoundingClientRect().height>alto+1&&actual.children.length>1){actual=hoja.cloneNode(false);$("vista").append(actual);actual.append(b)}
+ });
+}
 function hojaTema(n){
  const palabras=sel.tema==="tildes"||sel.tema==="letras",lote=tanda(sel.tema,sel.nivel,palabras?20:10,n);
  const t=`Lenguaje · ${NIVELES[sel.nivel]} · ${TEMAS[sel.tema]} · Hoja ${n}`;
