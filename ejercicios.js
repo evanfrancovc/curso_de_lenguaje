@@ -1,6 +1,6 @@
 // Convierte las palabras, preguntas y lecturas en ejercicios. No toca la pantalla.
 const NIVELES=["5.º de primaria","6.º de primaria","1.º de secundaria","2.º de secundaria"];
-const TEMAS={tildes:"Tildes",letras:"Letras difíciles (b/v, c/s/z, h...)",frases:"Signos y frases bien escritas",gramatica:"Gramática",textos:"Tipos de texto y figuras",mezclado:"Mezclado"};
+const TEMAS={tildes:"Tildes",letras:"Letras difíciles (b/v, c/s/z, h...)",frases:"Signos y frases bien escritas",gramatica:"Gramática",textos:"Tipos de texto y figuras",vocabulario:"Vocabulario: significado y formación",comunicacion:"Comunicación y expresión oral",literatura:"Literatura y tradición oral",mezclado:"Mezclado"};
 
 const TILDE={a:"á",e:"é",i:"í",o:"ó",u:"ú"},SIN={"á":"a","é":"e","í":"i","ó":"o","ú":"u"};
 const quitarTildes=t=>t.replace(/[áéíóú]/g,c=>SIN[c]);
@@ -21,6 +21,7 @@ function explicarTilde(a){
  const lugar=n-1-f,fin=/[aeiouáéíóúns]$/.test(p),letra=quitarTildes(p.slice(-1));
  if(lugar===0)return`${corte}: es aguda (suena fuerte la última sílaba) y termina en "${letra}". Las agudas llevan tilde solo si terminan en n, s o vocal.`;
  if(lugar===1)return`${corte}: es llana o grave (suena fuerte la penúltima sílaba) y termina en "${letra}". Las llanas llevan tilde solo si NO terminan en n, s o vocal.`;
+ if(lugar>2)return`${corte}: es sobreesdrújula (suena fuerte una sílaba antes de la antepenúltima). Las sobreesdrújulas siempre llevan tilde.`;
  return`${corte}: es esdrújula (suena fuerte la antepenúltima sílaba). Las esdrújulas siempre llevan tilde.`;
 }
 
@@ -33,10 +34,10 @@ function itemLetra([patron,falsas,pista,regla]){
  const [,antes,letra,despues]=patron.match(/^(.*)\[(.+)\](.*)$/),palabra=antes+(letra==="-"?"":letra)+despues;
  return{k:"l:"+palabra,tipo:"opcion",t:`${antes}__${despues}`,pista,a:verLetra(letra),ops:[letra,...falsas.split(",")].map(verLetra),completa:palabra,exp:regla};
 }
-const itemPregunta=([t,a,falsas,exp])=>({tipo:"opcion",frase:true,t,a,ops:[a,...falsas],exp});
+const itemPregunta=([t,a,falsas,exp,pais])=>({tipo:"opcion",frase:true,t,a,ops:[a,...falsas],exp,pais});
 const itemLectura=([clase,...q])=>Object.assign(itemPregunta(q),{clase});
 
-const BANCO={tildes:TILDES.map(l=>l.map(itemTilde)),letras:LETRAS.map(l=>l.map(itemLetra)),frases:FRASES.map(l=>l.map(itemPregunta)),gramatica:GRAMATICA.map(l=>l.map(itemPregunta)),textos:TEXTOS.map(l=>l.map(itemPregunta))};
+const BANCO={tildes:TILDES.map(l=>l.map(itemTilde)),letras:LETRAS.map(l=>l.map(itemLetra)),frases:FRASES.map(l=>l.map(itemPregunta)),gramatica:GRAMATICA.map(l=>l.map(itemPregunta)),textos:TEXTOS.map(l=>l.map(itemPregunta)),vocabulario:VOCABULARIO.map(l=>l.map(itemPregunta)),comunicacion:COMUNICACION.map(l=>l.map(itemPregunta)),literatura:LITERATURA.map(l=>l.map(itemPregunta))};
 // Las palabras del repaso de 5 cajas, por su nombre.
 const PALABRAS=new Map([...BANCO.tildes,...BANCO.letras].flat().map(x=>[x.k,x]));
 
@@ -47,7 +48,9 @@ const conOpciones=(x,r)=>x.ops?Object.assign({},x,{ops:revolver(x.ops,r)}):x;
 // "vista" (opcional) dice qué palabras ya salieron: las nuevas van primero.
 function tanda(tema,nivel,n,semilla,vista){
  const r=azar(semilla),elegir=(t,c)=>{const l=revolver(BANCO[t][nivel],r);return(vista?[...l.filter(x=>!vista(x.k)),...l.filter(x=>vista(x.k))]:l).slice(0,c)};
- const base=tema==="mezclado"?revolver(Object.keys(BANCO).flatMap(t=>elegir(t,n/5)),r):elegir(tema,n);
+ // Mezclado: una pregunta de cada tema y el resto de temas al azar.
+ const mezclar=()=>{const l=Object.keys(BANCO).map(t=>elegir(t,2));return revolver([...l.map(x=>x[0]),...revolver(l.map(x=>x[1]),r)].slice(0,n),r)};
+ const base=tema==="mezclado"?mezclar():elegir(tema,n);
  return base.map(x=>conOpciones(x,r));
 }
 function tandaLectura(nivel,i,semilla){const r=azar(semilla);return LECTURAS[nivel][i].q.map(q=>conOpciones(itemLectura(q),r))}

@@ -25,7 +25,8 @@ h2{margin:24px 0 0}
 .palabra button{width:auto;min-width:36px;margin:2px;padding:8px 4px;color:#5b45e0;background:#f3f1ff;border-color:#b9aef0}
 .palabra button.bien{background:#eafaf0;border-color:#2e9e5b}.palabra button.mal{background:#fdeeee;border-color:#d9534f}
 .tip{color:#6a6590;font-size:14px}
-.lectura{line-height:1.6}
+.lectura{line-height:1.6}.lectura p,.texto p{white-space:pre-line}
+.ejemplo{color:#5b45e0;font-weight:600;margin-top:-8px}
 summary{cursor:pointer;font-weight:700}
 .hoja{background:#fff;margin:16px auto;box-sizing:border-box;padding:14mm;box-shadow:0 2px 12px #0002;width:var(--w);min-height:var(--h);color:#000;font-size:13px}
 .cab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5mm}
@@ -49,7 +50,9 @@ a[href="/"]{display:inline-block;padding:12px 0}
 <div id="vista" role="region" aria-label="Hojas para imprimir" tabindex="0"></div>
 <script src="palabras.js"></script>
 <script src="preguntas.js"></script>
+<script src="preguntas-mas.js"></script>
 <script src="lecturas.js"></script>
+<script src="lecciones.js"></script>
 <script src="ejercicios.js"></script>
 <script src="/supabase.js"></script>
 <script src="/comun/v1/avance.js"></script>
@@ -60,7 +63,7 @@ function el(tag,props,...kids){const n=Object.assign(document.createElement(tag)
 const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
 const p=(textContent,className)=>el("p",{textContent,className:className||""});
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const sel=Object.assign({nivel:1,tema:"tildes",papel:"carta"},rd("lenguaje:eleccion"));
+const sel=Object.assign({nivel:1,tema:"tildes",papel:"carta",lectura:0,escribir:0},rd("lenguaje:eleccion"));
 const PAPEL={carta:{w:215.9,h:279.4,size:"letter"},a4:{w:210,h:297,size:"A4"}};
 let enMenu=true;
 const conPunto=e=>{const t=e.completa||e.a;return /[.?!:]$/.test(t)?t:t+"."};
@@ -68,7 +71,7 @@ const semilla=()=>1000+Math.floor(Math.random()*9000);
 const semillaJuego=()=>semilla()*7919+Date.now()%7919;
 function lista(id,etiqueta,opciones){
  const s=el("select",{id});opciones.forEach(([v,t])=>s.add(new Option(t,v)));s.value=sel[id];
- s.onchange=()=>{sel[id]=id==="nivel"?+s.value:s.value;wr("lenguaje:eleccion",sel);menu();$(id).focus()};
+ s.onchange=()=>{sel[id]=["nivel","lectura","escribir"].includes(id)?+s.value:s.value;wr("lenguaje:eleccion",sel);menu();$(id).focus()};
  return[el("label",{htmlFor:id,textContent:etiqueta}),s];
 }
 function menu(){
@@ -84,16 +87,23 @@ function menu(){
    :p(Cuenta.hayRepaso()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Practica tildes o letras difíciles, y mañana tendrás tu primer repaso.","tip"),
   el("h2",{textContent:"Practicar"}),
   ...lista("tema","Tema",Object.entries(TEMAS)),
+  ...(sel.tema==="mezclado"?[]:[explicacion()]),
   btn("▶️ Practicar en pantalla (10 ejercicios)",()=>jugar({tema:sel.tema,titulo:TEMAS[sel.tema],lote:()=>tanda(sel.tema,sel.nivel,10,semillaJuego(),Cuenta.vista)})),
   p(r!=null?`🏆 Tu récord aquí: ${r}/10`:"Todavía no tienes récord en este tema.","tip"),
   el("h2",{textContent:"Leer y responder"}),
-  ...LECTURAS[sel.nivel].map((l,i)=>{const m=Cuenta.record(`${sel.nivel}:lectura${i+1}`);return btn(`📚 ${l.t}${m!=null?` · 🏆 ${m}/${l.q.length}`:""}`,()=>jugar({tema:"lectura"+(i+1),titulo:l.t,lectura:l,lote:()=>tandaLectura(sel.nivel,i,semillaJuego())}),"sec")}),
+  ...lista("lectura","Lectura",LECTURAS[sel.nivel].map((l,i)=>{const m=Cuenta.record(`${sel.nivel}:lectura${i+1}`);return[i,`${i+1}. ${l.t}${m!=null?` · 🏆 ${m}/${l.q.length}`:""}`]})),
+  btn("📚 Leer y responder 5 preguntas",()=>{const i=sel.lectura,l=LECTURAS[sel.nivel][i];jugar({tema:"lectura"+(i+1),titulo:l.t,lectura:l,lote:()=>tandaLectura(sel.nivel,i,semillaJuego())})}),
   el("h2",{textContent:"Hojas para imprimir"}),
   ...lista("papel","Papel de tu impresora",[["carta","Carta"],["a4","A4"]]),
   el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite la misma hoja)"}),num,
   btn(`📄 Ejercicios: ${TEMAS[sel.tema]}`,()=>hojaTema(Math.min(9999,Math.max(1000,Math.floor(+num.value)||semilla()))),"sec"),
-  ...LECTURAS[sel.nivel].map((l,i)=>btn(`📄 Lectura: ${l.t}`,()=>hojaLectura(i),"sec")),
-  btn(`📄 Escribir: ${ESCRIBIR[sel.nivel].t}`,hojaEscribir,"sec"));
+  btn(`📄 Lectura: ${LECTURAS[sel.nivel][sel.lectura].t}`,()=>hojaLectura(sel.lectura),"sec"),
+  ...lista("escribir","Para escribir",ESCRIBIR[sel.nivel].map((e,i)=>[i,e.t])),
+  btn("📄 Hoja para planificar y escribir",hojaEscribir,"sec"));
+}
+// Resumen del tema para leer antes de practicar.
+function explicacion(){
+ return el("details",{className:"card"},el("summary",{textContent:`📘 Explicación: ${TEMAS[sel.tema]}`}),...LECCIONES[sel.nivel][sel.tema].flatMap(([idea,ejemplo])=>[p(idea),p(ejemplo,"ejemplo")]));
 }
 function jugar(op){
  enMenu=false;const {tema,titulo,lectura}=op,nivel=sel.nivel,lote=op.lote(),fallos=[];let i=0,bien=0;
@@ -122,7 +132,7 @@ function jugar(op){
    if(acierto)bien++;else fallos.push(e);
    if(e.k)Cuenta.marcar(e.k,acierto);
    botones.forEach(x=>{x.disabled=true;if(x.correcta)x.classList.add("bien")});if(!acierto)b.classList.add("mal");
-   const fb=el("div",{className:"card "+(acierto?"ok":"bad")},p(acierto?"¡Correcto! 🎉"+(e.k?" "+(e.completa||e.a):""):`Casi. La respuesta es: ${e.completa||e.a}`),p("💡 "+e.exp));
+   const fb=el("div",{className:"card "+(acierto?"ok":"bad")},p(acierto?"¡Correcto! 🎉"+(e.k?" "+(e.completa||e.a):""):`Casi. La respuesta es: ${e.completa||e.a}`),p("💡 "+e.exp),...(e.pais?[p("🌎 Este tema viene del plan de Argentina. En tu colegio puede verse en otro momento.","tip")]:[]));
    fb.setAttribute("role","status");
    const sig=btn("Continuar",()=>{i++;paso()});zona.append(fb,sig);sig.focus();sig.scrollIntoView({block:"nearest"});
   }
@@ -176,7 +186,7 @@ function hojaLectura(i){
  $("app").append(p("La última página tiene las respuestas: sepárala antes de resolver.","tip"));
 }
 function hojaEscribir(){
- const e=ESCRIBIR[sel.nivel];
+ const e=ESCRIBIR[sel.nivel][sel.escribir];
  mostrarHojas([
   [datos(),titulo(`Escribir · ${NIVELES[sel.nivel]} · ${e.t}`),p("Paso 1. Planifica: anota ideas cortas, sin escribir el texto todavía."),...e.plan.flatMap(x=>[el("strong",{textContent:x}),...renglones(4),p("")])],
   [titulo(`Paso 2. Escribe tu texto: ${e.t}`),...renglones(17),p(""),el("strong",{textContent:"Paso 3. Revisa y marca:"}),...e.revisa.map(x=>p("☐ "+x)),p("Paso 4. Pide a un adulto que lo lea y pásalo en limpio.")]]);
