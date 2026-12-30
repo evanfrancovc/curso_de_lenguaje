@@ -16,6 +16,7 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 - Una redacción no la corrige la computadora: la lee una persona.
 - Las preguntas son públicas: sirven para practicar, no para certificados.
 - Escribe lecturas propias, sin copiar libros y sin nombres de personas reales.
+- `manual.html` es el manual para quien usa el curso (alumnos y papás); su estilo está en `comun/v1/manual.css` de la página principal. Si cambias un botón, una pantalla o una regla del curso, corrige también el manual. Cabe en dos hojas.
 
 ## Lo mínimo, si no puedes abrir las reglas completas
 
